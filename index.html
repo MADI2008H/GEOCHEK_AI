@@ -77,11 +77,20 @@
       <div class="space-y-3">
         <div>
           <label class="text-xs font-bold text-slate-700 uppercase">Кадастрлық нөмір</label>
-          <input id="newCadastralInput" type="text" placeholder="20-315-000-000" class="w-full mt-1 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-mono focus:border-indigo-600 outline-none" />
+          <input id="newCadastralInput" type="text" placeholder="20-315-045-812" class="w-full mt-1 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-mono focus:border-indigo-600 outline-none" />
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-700 uppercase">Аймақ (Аудан)</label>
+          <select id="newDistrictSelect" class="w-full mt-1 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm focus:border-indigo-600 outline-none">
+            <option value="Алматы қ., Бостандық ауданы">Алматы қ., Бостандық ауданы</option>
+            <option value="Алматы қ., Наурызбай ауданы">Алматы қ., Наурызбай ауданы</option>
+            <option value="Алматы қ., Алатау ауданы">Алматы қ., Алатау ауданы</option>
+            <option value="Алматы қ., Медеу ауданы">Алматы қ., Медеу ауданы</option>
+          </select>
         </div>
         <div>
           <label class="text-xs font-bold text-slate-700 uppercase">Ауданы (га)</label>
-          <input id="newAreaInput" type="number" step="0.01" placeholder="0.08" class="w-full mt-1 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm focus:border-indigo-600 outline-none" />
+          <input id="newAreaInput" type="number" step="0.01" value="0.08" placeholder="0.08" class="w-full mt-1 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm focus:border-indigo-600 outline-none" />
         </div>
       </div>
       <button onclick="saveNewScenario()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition shadow-md">Талдау және сақтау</button>
@@ -333,9 +342,6 @@
           <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-2xl p-2.5">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-[10px] font-extrabold text-slate-400 uppercase mr-1">GIS Қабаттар:</span>
-              <button id="layerBtn-schools" onclick="toggleGisLayer('schools')" class="px-2.5 py-1 rounded-xl text-[11px] font-bold border border-slate-200 bg-white text-slate-700 hover:border-indigo-400 transition flex items-center gap-1">
-                <span>🏫 Мектеп & Балабақша</span>
-              </button>
               <button id="layerBtn-seismic" onclick="toggleGisLayer('seismic')" class="px-2.5 py-1 rounded-xl text-[11px] font-bold border border-slate-200 bg-white text-slate-700 hover:border-rose-400 transition flex items-center gap-1">
                 <span>🌋 Сейсмикалық жарықтар</span>
               </button>
@@ -674,7 +680,7 @@
     // --- 2. SCENARIOS ---
     let SCENARIOS = {
       conflict: {
-        safety_index: 72, risk_level: "Орташа", cadastral_number: "20-315-024-118", district: "Алматы қ., Наурызбай ауданы", area: 0.08, owner_type: "Жеке меншік", geo_short: "1,2 м қиылысу", geo_sub: "Қызыл сызық бар", has_red_line: true, aqi: 42, seismic_dist: "1,8 км (Төмен)", schools_count: "2 мектеп, 3 балабақша", coords: [43.2389, 76.8897], radar: [95, 62, 68, 70, 92],
+        safety_index: 72, risk_level: "Орташа", cadastral_number: "20-315-024-118", district: "Алматы қ., Наурызбай ауданы", area: 0.08, owner_type: "Жеке меншік", geo_short: "1,2 м қиылысу", geo_sub: "Қызыл сызық бар", has_red_line: true, aqi: 42, seismic_dist: "1,8 км (Төмен)", coords: [43.2389, 76.8897], radar: [95, 62, 68, 70, 92],
         rag_report: [
           "ҚР Жер кодексі 43-бап: Учаске шекарасын бекіту барысында қала құрылысы нормалары (қызыл сызық) бұзылған (1,2 м).",
           "СНиП РК 3.01-01-2008: Құрылыс нысанын қызыл сызықтан кемінде 2-3 метр шегіндіріп салу талап етіледі.",
@@ -682,7 +688,7 @@
         ]
       },
       safe: {
-        safety_index: 96, risk_level: "Қауіпсіз", cadastral_number: "20-315-089-402", district: "Алматы қ., Бостандық ауданы", area: 0.10, owner_type: "Жеке меншік", geo_short: "Таза", geo_sub: "Қиылысу жоқ", has_red_line: false, aqi: 34, seismic_dist: "2,6 км (Қауіпсіз)", schools_count: "4 мектеп, 5 балабақша", coords: [43.2245, 76.9254], radar: [98, 96, 95, 94, 97],
+        safety_index: 96, risk_level: "Қауіпсіз", cadastral_number: "20-315-089-402", district: "Алматы қ., Бостандық ауданы", area: 0.10, owner_type: "Жеке меншік", geo_short: "Таза", geo_sub: "Қиылысу жоқ", has_red_line: false, aqi: 34, seismic_dist: "2,6 км (Қауіпсіз)", coords: [43.2245, 76.9254], radar: [98, 96, 95, 94, 97],
         rag_report: [
           "ҚР Жер кодексі: Меншік құқығы толық заңды, банктік ауыртпалықтар жоқ.",
           "ҚНжЕ нормативтері: Учаске қызыл сызықтар мен инженерлік желілерден қауіпсіз қашықтықта орналасқан.",
@@ -690,7 +696,7 @@
         ]
       },
       danger: {
-        safety_index: 41, risk_level: "Қауіпті", cadastral_number: "20-315-011-774", district: "Алматы қ., Алатау ауданы", area: 0.06, owner_type: "Кепілдегі меншік", geo_short: "3,4 м қиылысу", geo_sub: "ЛЭП аймағы", has_red_line: true, aqi: 78, seismic_dist: "0,4 км (Жоғары тәуекел)", schools_count: "1 мектеп (1,5 км)", coords: [43.2684, 76.8421], radar: [35, 42, 40, 30, 65],
+        safety_index: 41, risk_level: "Қауіпті", cadastral_number: "20-315-011-774", district: "Алматы қ., Алатау ауданы", area: 0.06, owner_type: "Кепілдегі меншік", geo_short: "3,4 м қиылысу", geo_sub: "ЛЭП аймағы", has_red_line: true, aqi: 78, seismic_dist: "0,4 км (Жоғары тәуекел)", coords: [43.2684, 76.8421], radar: [35, 42, 40, 30, 65],
         rag_report: [
           "ҚР Жер кодексі 76-бап: Жер учаскесінде банктік ауыртпалық (кепіл) бар. Банк рұқсатынсыз мәміле жасалмайды.",
           "Электр желілерін қорғау ережелері: Жоғары кернеулі ЛЭП аймағында тұрғын үй салуға қатаң тыйым салынған.",
@@ -705,10 +711,135 @@
     };
 
     // --- 3. UI HELPERS ---
+    window.showToast = (msg, type = 'info') => {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const colors = {
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        error: 'bg-rose-600 text-white border-rose-500',
+        info: 'bg-slate-900 text-white border-slate-700'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl border text-xs font-bold flex items-center justify-between gap-3 transition-all ${colors[type] || colors.info}`;
+      el.innerHTML = `<span>${msg}</span><button onclick="this.parentElement.remove()" class="opacity-75 hover:opacity-100">✕</button>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3800);
+    };
+
+    window.openAddScenario = () => {
+      const modal = document.getElementById('addScenarioModal');
+      document.getElementById('newCadastralInput').value = `20-315-${Math.floor(100 + Math.random() * 899)}-${Math.floor(100 + Math.random() * 899)}`;
+      document.getElementById('newDistrictSelect').value = document.getElementById('districtSelect').value;
+      modal.classList.remove('hidden');
+    };
+
+    window.closeAddScenario = () => {
+      document.getElementById('addScenarioModal').classList.add('hidden');
+    };
+
+    window.toggleHistory = () => {
+      const sb = document.getElementById('historySidebar');
+      if (!sb) return;
+      sb.classList.toggle('translate-x-full');
+    };
+
+    window.toggleChatWidget = (forceState) => {
+      const win = document.getElementById('floatingChatWindow');
+      if (!win) return;
+      if (typeof forceState === 'boolean') {
+        win.classList.toggle('hidden', !forceState);
+      } else {
+        win.classList.toggle('hidden');
+      }
+      if (!win.classList.contains('hidden')) {
+        renderChatMessages();
+      }
+    };
+
+    window.processFile = (input) => {
+      if (input.files && input.files[0]) {
+        const fileName = input.files[0].name;
+        document.getElementById('fileLabel').textContent = `Жүктелді: ${fileName}`;
+        document.getElementById('dropZone').classList.add('border-emerald-500', 'bg-emerald-50/50');
+        showToast(`Құжат жүктелді: ${fileName}`, 'success');
+      }
+    };
+
+    function getDistrictBaseCoords(district) {
+      if (district.includes("Бостандық")) return [43.2185, 76.9120];
+      if (district.includes("Медеу")) return [43.2350, 76.9680];
+      if (district.includes("Алатау")) return [43.2760, 76.8350];
+      return [43.2045, 76.8180]; // Наурызбай ауданы
+    }
+
+    function generateDynamicParcelAnalysis(cad, area, dist) {
+      let hash = 0;
+      for (let i = 0; i < cad.length; i++) {
+        hash = ((hash << 5) - hash) + cad.charCodeAt(i);
+        hash |= 0;
+      }
+      const absHash = Math.abs(hash);
+      const safetyIndex = 44 + (absHash % 53); // 44% - 96% аралығында әртүрлі мән
+      const hasRedLine = safetyIndex < 78;
+      const offsetMeters = hasRedLine ? ((absHash % 28 + 5) / 10).toFixed(1).replace('.', ',') : null;
+      const riskLevel = safetyIndex >= 80 ? "Қауіпсіз" : safetyIndex >= 58 ? "Орташа" : "Қауіпті";
+
+      const [baseLat, baseLng] = getDistrictBaseCoords(dist);
+      const latShift = ((absHash % 180) - 90) * 0.00014;
+      const lngShift = (((absHash >> 3) % 180) - 90) * 0.00018;
+
+      const aqi = 28 + (absHash % 55);
+      const seismicKm = ((absHash % 29 + 4) / 10).toFixed(1).replace('.', ',');
+
+      let ragReport = [];
+      if (safetyIndex >= 80) {
+        ragReport = [
+          `ҚР Жер кодексі 43-бап: ${cad} учаскесінің шекарасы мен мемлекеттік актісі заң талаптарына толық сай.`,
+          `СНиП РК 3.01-01-2008: Қызыл сызықтармен қиылысу анықталған жоқ, құрылыс жүргізуге кедергі жоқ.`,
+          `Қорытынды (${dist}): Учаске сатып алуға және тұрғын үй салуға қауіпсіз.`
+        ];
+      } else if (safetyIndex >= 58) {
+        ragReport = [
+          `ҚР Жер кодексі: ${cad} учаскесінің меншік құқығы тіркелген, бірақ сәулеттік шегініс талап етіледі.`,
+          `СНиП РК 3.01-01-2008: Учаске шеті қызыл сызықпен ${offsetMeters} м қиылысады — үй жобасын ішке жылжыту қажет.`,
+          `Қорытынды (${dist}): Құрылыс сызбасын сәулет басқармасымен келіскен соң сатып алуға болады.`
+        ];
+      } else {
+        ragReport = [
+          `ҚР Жер кодексі 76-бап: ${cad} учаскесі бойынша қорғау аймағы немесе шекаралық дау тәуекелі жоғары.`,
+          `ҚНжЕ нормативтері: Қызыл сызықтан ${offsetMeters} м ауытқу және инженерлік желілер аймағы анықталды.`,
+          `Қорытынды (${dist}): Заңдық ауыртпалықтар жойылмайынша сатып алу ұсынылмайды.`
+        ];
+      }
+
+      return {
+        safety_index: safetyIndex,
+        risk_level: riskLevel,
+        cadastral_number: cad,
+        district: dist,
+        area: area,
+        owner_type: safetyIndex < 58 ? "Шектеулі меншік" : "Жеке меншік",
+        geo_short: hasRedLine ? `${offsetMeters} м қиылысу` : "Таза (қиылысу жоқ)",
+        geo_sub: hasRedLine ? "Қызыл сызық бар" : "Қиылысу жоқ",
+        has_red_line: hasRedLine,
+        aqi: aqi,
+        seismic_dist: `${seismicKm} км`,
+        coords: [+(baseLat + latShift).toFixed(5), +(baseLng + lngShift).toFixed(5)],
+        radar: [
+          Math.min(99, safetyIndex + 6),
+          hasRedLine ? Math.max(35, safetyIndex - 10) : Math.min(98, safetyIndex + 2),
+          safetyIndex,
+          Math.min(97, safetyIndex + 4),
+          Math.min(99, safetyIndex + 8)
+        ],
+        rag_report: ragReport
+      };
+    }
+
     // --- 4. MAP & CHARTS + GIS LAYERS ---
     let map, street, sat, mapPoly=[], charts={};
-    let gisLayerGroups = { schools: null, seismic: null, aqi: null };
-    let gisLayerStates = { schools: false, seismic: false, aqi: false };
+    let gisLayerGroups = { seismic: null, aqi: null };
+    let gisLayerStates = { seismic: false, aqi: false };
 
     function initVisuals() {
       map = L.map('gisMap', {scrollWheelZoom:false}).setView([43.2389, 76.8897], 17);
@@ -721,7 +852,6 @@
         maxZoom: 19
       });
 
-      gisLayerGroups.schools = L.layerGroup();
       gisLayerGroups.seismic = L.layerGroup();
       gisLayerGroups.aqi = L.layerGroup();
       
@@ -740,10 +870,6 @@
     function updateGisOverlays(d) {
       if (!map) return;
       const [lat, lng] = d.coords;
-
-      gisLayerGroups.schools.clearLayers();
-      L.marker([lat + 0.0009, lng + 0.0011]).bindPopup('<b>№174 Мектеп-гимназия</b><br/>Қашықтық: 320 м').addTo(gisLayerGroups.schools);
-      L.marker([lat - 0.0008, lng + 0.0009]).bindPopup('<b>«Балбөбек» балабақшасы</b><br/>Қашықтық: 240 м').addTo(gisLayerGroups.schools);
 
       gisLayerGroups.seismic.clearLayers();
       const faultOffset = d.safety_index < 55 ? 0.00025 : 0.0014;
@@ -1113,21 +1239,37 @@
     window.saveNewScenario = () => {
         const cad = document.getElementById('newCadastralInput').value.trim();
         const area = parseFloat(document.getElementById('newAreaInput').value) || 0.08;
-        if(!cad) return;
-        const score = Math.floor(Math.random()*35)+60;
-        const k = 'c_'+cad.replace(/[^a-zA-Z0-9]/g,'');
-        SCENARIOS[k] = {
-            safety_index: score, risk_level: score>=80?"Қауіпсіз":"Орташа", cadastral_number: cad, district: document.getElementById('districtSelect').value, area: area, owner_type: "Жеке меншік", geo_short: score>=80?"Таза":"0,8 м шегініс", geo_sub: "Жаңа нүкте", has_red_line: score<80, coords: [43.22+Math.random()*0.05, 76.86+Math.random()*0.06], radar: [score, Math.min(100,score+5), Math.max(30,score-5), score, Math.min(100,score+3)],
-            rag_report: ["ҚР Жер кодексі: Кадастрлық мәліметтер сәтті тексерілді.", "ҚНжЕ нормативтері: Құрылыс шекаралары қанағаттанарлық деңгейде."]
-        };
+        const dist = document.getElementById('newDistrictSelect').value;
+        if(!cad) {
+          showToast('Кадастрлық нөмірді жазыңыз!', 'error');
+          return;
+        }
+        const k = 'c_' + cad.replace(/[^a-zA-Z0-9]/g, '');
+        SCENARIOS[k] = generateDynamicParcelAnalysis(cad, area, dist);
+
+        const bar = document.getElementById('scenariosContainer');
+        const addBtn = bar.querySelector('button[onclick="openAddScenario()"]');
+        const pill = document.createElement('button');
+        pill.onclick = () => selectPreset(k);
+        pill.className = 'preset-btn px-3 py-1 bg-indigo-500/20 text-indigo-200 rounded-lg text-xs font-mono border border-indigo-400/30 hover:bg-indigo-500/30 transition shrink-0';
+        pill.textContent = `${cad} (${SCENARIOS[k].risk_level})`;
+        bar.insertBefore(pill, addBtn);
+
+        document.getElementById('cadastralInput').value = cad;
+        document.getElementById('areaInput').value = area;
+        document.getElementById('districtSelect').value = dist;
         closeAddScenario();
-        selectPreset(k);
+        startFullInspection(k);
     };
 
     window.startFullInspection = async (forceKey=null) => {
         const cad = document.getElementById('cadastralInput').value.trim();
         const area = parseFloat(document.getElementById('areaInput').value) || 0.08;
         const dist = document.getElementById('districtSelect').value;
+        if(!cad) {
+          showToast('Кадастрлық нөмірді енгізіңіз!', 'error');
+          return;
+        }
         
         const m = document.getElementById('pipelineModal');
         const list = document.getElementById('pipelineStagesList');
@@ -1141,7 +1283,7 @@
             if(i>0) document.getElementById(`pc-${i-1}`).className = "w-4 h-4 rounded-full bg-emerald-500";
             document.getElementById(`pc-${i}`).className = "w-4 h-4 rounded-full bg-indigo-600 animate-pulse";
             fill.style.width = `${(i+1)/steps.length*100}%`;
-            await new Promise(r => setTimeout(r, 450)); 
+            await new Promise(r => setTimeout(r, 380)); 
         }
 
         let ragResult = null;
@@ -1163,17 +1305,25 @@
                 const textOut = resJson?.candidates?.[0]?.content?.parts?.[0]?.text;
                 if(textOut) ragResult = JSON.parse(textOut);
             }
-        } catch (e) { console.warn("Using local scenario fallback.", e); }
+        } catch (e) { console.warn("Using dynamic parcel fallback.", e); }
 
         m.classList.add('hidden');
         
-        let key = forceKey;
-        if(!key) {
-            if(cad==='20-315-089-402') key='safe';
-            else if(cad==='20-315-011-774') key='danger';
-            else key='conflict';
+        let baseScenario = null;
+        if (forceKey && SCENARIOS[forceKey]) {
+            baseScenario = { ...SCENARIOS[forceKey] };
+        } else {
+            const existingKey = Object.keys(SCENARIOS).find(k => SCENARIOS[k].cadastral_number === cad);
+            if (existingKey) {
+                baseScenario = { ...SCENARIOS[existingKey] };
+            } else {
+                baseScenario = generateDynamicParcelAnalysis(cad, area, dist);
+                const customKey = 'c_' + cad.replace(/[^a-zA-Z0-9]/g, '');
+                SCENARIOS[customKey] = baseScenario;
+            }
         }
-        activeData = { ...SCENARIOS[key] };
+
+        activeData = { ...baseScenario };
         activeData.cadastral_number = cad;
         activeData.area = area;
         activeData.district = dist;
@@ -1193,12 +1343,12 @@
         renderApp(activeData);
         chatMessages.push({
           role: 'ai',
-          text: `Учаске жаңартылды: **${activeData.cadastral_number}** (${activeData.area} га). Қауіпсіздік: **${activeData.safety_index}%**, болжамды құны: **${activeData.predicted_price}**. Осы учаске бойынша сұрақтарыңыз бар ма?`
+          text: `Учаске талданды: **${activeData.cadastral_number}** (${activeData.district}, ${activeData.area} га). Қауіпсіздік: **${activeData.safety_index}% (${activeData.risk_level})**, болжамды құны: **${activeData.predicted_price}**. Осы учаске бойынша сұрақтарыңыз бар ма?`
         });
         renderChatMessages();
 
         if(window.saveToFirestoreGlobal) window.saveToFirestoreGlobal(activeData);
-        showToast('Гибридті сараптама аяқталды', 'success');
+        showToast(`${cad} бойынша талдау аяқталды (${activeData.safety_index}%)`, 'success');
     };
 
     function renderApp(d) {
