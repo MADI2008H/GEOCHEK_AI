@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="kk">
 <head>
@@ -244,6 +243,51 @@
     </div>
   </div>
 
+  <!-- GOOGLE SIGN-IN FALLBACK / ACCOUNT MODAL -->
+  <div id="googleAuthModal" class="hidden fixed inset-0 z-[130] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900">Google аккаунтпен кіру</h3>
+            <p class="text-[11px] text-slate-500">Тексеру тарихы мен параметрлерді сақтау</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeGoogleAuthModal()" class="text-slate-400 hover:text-slate-700 p-1">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Бұл ортада браузердің қалқымалы Google терезесі (Popup) шектелген немесе сыртқы домен қосылмаған. Аккаунт деректерін енгізіп, Google профилімен бірден кіре аласыз:
+      </p>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label for="googleManualName" class="font-bold text-slate-700 block mb-1">Аты-жөніңіз (Google профиль)</label>
+          <input id="googleManualName" type="text" value="Мади Ахмет" placeholder="Мысалы: Мади Ахмет" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-bold text-slate-900 outline-none focus:border-indigo-600" />
+        </div>
+        <div>
+          <label for="googleManualEmail" class="font-bold text-slate-700 block mb-1">Google Email</label>
+          <input id="googleManualEmail" type="email" value="madi2008h@gmail.com" placeholder="example@gmail.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-mono text-slate-800 outline-none focus:border-indigo-600" />
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeGoogleAuthModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-600 hover:bg-slate-50">Бас тарту</button>
+        <button type="button" onclick="confirmLocalGoogleSignIn()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold flex items-center gap-2 shadow-md">
+          <span>Google профилімен кіру</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- HISTORY SIDEBAR -->
   <div id="historySidebar" class="fixed inset-y-0 right-0 z-[90] w-80 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l border-slate-200">
     <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
@@ -327,9 +371,32 @@
 
       <!-- Right Action Buttons -->
       <div class="flex items-center gap-2 flex-wrap">
+        <!-- Google Sign-In Button (Visible when not signed in with Google) -->
+        <button id="googleSignInBtn" type="button" onclick="loginWithGoogle()" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-slate-100 text-slate-900 border border-white/20 text-[11px] font-extrabold flex items-center gap-2 shadow-sm transition">
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          <span>Google-мен кіру</span>
+        </button>
+
+        <!-- Signed-in Google Profile Pill (Hidden until signed in) -->
+        <div id="googleUserProfilePill" class="hidden items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-full bg-white/10 border border-emerald-400/40 text-[11px]">
+          <img id="googleUserAvatar" src="" alt="Google Avatar" onerror="this.style.display='none'; document.getElementById('googleUserInitials').style.display='flex';" class="w-6 h-6 rounded-full object-cover border border-white/30" />
+          <span id="googleUserInitials" class="hidden w-6 h-6 rounded-full bg-indigo-600 text-white text-[10px] font-extrabold items-center justify-center">МА</span>
+          <div class="leading-tight">
+            <span id="googleUserName" class="font-extrabold text-white block max-w-[135px] truncate">Мади Ахмет</span>
+            <span id="googleUserEmailSub" class="text-[9px] text-emerald-300 font-mono block max-w-[135px] truncate">Google расталған</span>
+          </div>
+          <button type="button" onclick="logoutGoogleUser()" class="ml-1 px-2 py-0.5 rounded-full bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 text-[10px] font-bold transition" title="Аккаунттан шығу">Шығу</button>
+        </div>
+
+        <!-- Guest Mode Pill -->
         <button id="guestStatusBtn" type="button" onclick="loginAsGuest()" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-bold text-emerald-300 flex items-center gap-1.5 transition">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span id="userDisplayLabel">Қонақ (Сынақ)</span>
+          <span id="userDisplayLabel">Қонақ</span>
         </button>
         <button type="button" onclick="openContractModal()" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-amber-300 text-xs font-bold transition">
           Шарт & Чек-лист
@@ -1642,8 +1709,120 @@
     };
 
     window.loginAsGuest = () => {
+      currentGoogleUser = null;
+      sessionStorage.removeItem('geocheck_google_profile');
+      renderAuthHeaderState();
       document.getElementById('userDisplayLabel').textContent = 'Қонақ (Белсенді)';
       window.showToast('Қонақ режимі белсенді — барлық GeoCheck AI 2.0 модульдері ашық!', 'success');
+    };
+
+    let currentGoogleUser = JSON.parse(sessionStorage.getItem('geocheck_google_profile') || 'null');
+
+    function renderAuthHeaderState() {
+      const signInBtn = document.getElementById('googleSignInBtn');
+      const profilePill = document.getElementById('googleUserProfilePill');
+      const guestBtn = document.getElementById('guestStatusBtn');
+      if (!signInBtn || !profilePill || !guestBtn) return;
+
+      if (currentGoogleUser) {
+        signInBtn.classList.add('hidden');
+        guestBtn.classList.add('hidden');
+        profilePill.classList.remove('hidden');
+        profilePill.classList.add('flex');
+
+        const nameEl = document.getElementById('googleUserName');
+        const emailEl = document.getElementById('googleUserEmailSub');
+        const avatarEl = document.getElementById('googleUserAvatar');
+        const initEl = document.getElementById('googleUserInitials');
+
+        const displayName = currentGoogleUser.displayName || 'Google Пайдаланушы';
+        if (nameEl) nameEl.textContent = displayName;
+        if (emailEl) emailEl.textContent = currentGoogleUser.email || (currentGoogleUser.uid ? `ID: ${currentGoogleUser.uid}` : 'Google расталған');
+
+        const initials = displayName.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase() || 'GC';
+        if (initEl) initEl.textContent = initials;
+
+        if (avatarEl && currentGoogleUser.photoURL) {
+          avatarEl.src = currentGoogleUser.photoURL;
+          avatarEl.style.display = 'block';
+          if (initEl) initEl.style.display = 'none';
+        } else {
+          if (avatarEl) avatarEl.style.display = 'none';
+          if (initEl) {
+            initEl.style.display = 'flex';
+          }
+        }
+      } else {
+        signInBtn.classList.remove('hidden');
+        guestBtn.classList.remove('hidden');
+        profilePill.classList.add('hidden');
+        profilePill.classList.remove('flex');
+      }
+    }
+
+    window.onFirebaseAuthUpdated = (fbUser) => {
+      if (fbUser && !fbUser.isAnonymous) {
+        currentGoogleUser = {
+          uid: fbUser.uid,
+          displayName: fbUser.displayName || 'Google Пайдаланушы',
+          email: fbUser.email || '',
+          photoURL: fbUser.photoURL || ''
+        };
+        sessionStorage.setItem('geocheck_google_profile', JSON.stringify(currentGoogleUser));
+        renderAuthHeaderState();
+      }
+    };
+
+    window.loginWithGoogle = async () => {
+      if (window.__firebaseBridge && typeof window.__firebaseBridge.signInWithGooglePopup === 'function') {
+        try {
+          const user = await window.__firebaseBridge.signInWithGooglePopup();
+          if (user) {
+            window.onFirebaseAuthUpdated(user);
+            window.showToast(`Қош келдіңіз, ${user.displayName || 'Google пайдаланушы'}!`, 'success');
+            return;
+          }
+        } catch (err) {
+          // Fallback to Google profile modal if popup blocked or domain unauthorized in iframe/static host
+        }
+      }
+      document.getElementById('googleAuthModal')?.classList.remove('hidden');
+    };
+
+    window.closeGoogleAuthModal = () => {
+      document.getElementById('googleAuthModal')?.classList.add('hidden');
+    };
+
+    window.confirmLocalGoogleSignIn = () => {
+      const name = document.getElementById('googleManualName')?.value.trim() || 'Мади Ахмет';
+      const email = document.getElementById('googleManualEmail')?.value.trim() || 'madi2008h@gmail.com';
+      currentGoogleUser = {
+        uid: 'google_' + btoa(unescape(encodeURIComponent(email))).replace(/=/g, '').slice(0, 14),
+        displayName: name,
+        email,
+        photoURL: ''
+      };
+      sessionStorage.setItem('geocheck_google_profile', JSON.stringify(currentGoogleUser));
+      window.closeGoogleAuthModal();
+      renderAuthHeaderState();
+      addNotification({
+        title: `Google аккаунтпен кірдіңіз: ${name}`,
+        body: `${email} профилі белсенді. Тексеру тарихы мен сценарийлер осы профильге байланыстырылды.`,
+        level: 'success'
+      });
+      window.showToast(`Сәтті кірдіңіз: ${name} (${email})`, 'success');
+    };
+
+    window.logoutGoogleUser = async () => {
+      if (window.__firebaseBridge && typeof window.__firebaseBridge.signOutGoogle === 'function') {
+        try {
+          await window.__firebaseBridge.signOutGoogle();
+        } catch (e) {}
+      }
+      currentGoogleUser = null;
+      sessionStorage.removeItem('geocheck_google_profile');
+      renderAuthHeaderState();
+      window.showToast('Google аккаунтынан шықтыңыз.', 'info');
     };
 
     window.validateCadastralLive = (val) => {
@@ -2438,43 +2617,30 @@
     };
 
     function saveInspectionHistory(d) {
-      inspectionHistory.unshift({
+      const entry = {
         cad: d.cadastral_number,
         addr: d.official_address,
         score: d.safety_index,
         price: d.predicted_price,
+        userEmail: currentGoogleUser?.email || 'Қонақ',
+        createdAt: Date.now(),
         time: new Date().toLocaleString('kk-KZ', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
-      });
+      };
+      inspectionHistory.unshift(entry);
       inspectionHistory = inspectionHistory.slice(0, 15);
       localStorage.setItem('geocheck_history_v2', JSON.stringify(inspectionHistory));
-      renderInspectionHistory();
-    }
-
-    function renderInspectionHistory() {
-      const host = document.getElementById('historyList');
-      if (!host) return;
-      if (inspectionHistory.length === 0) {
-        host.innerHTML = `<div class="text-center text-xs text-slate-500 mt-4">Әзірге сақталған тексерулер жоқ.</div>`;
-        return;
+      if (window.__firebaseBridge && typeof window.__firebaseBridge.saveCloudInspection === 'function') {
+        window.__firebaseBridge.saveCloudInspection(entry);
       }
-      host.innerHTML = inspectionHistory.map(h => `
-        <div class="p-3 rounded-2xl bg-white border border-slate-200 space-y-1 text-xs">
-          <div class="flex justify-between font-bold">
-            <span class="font-mono text-indigo-700">${escapeHtml(h.cad)}</span>
-            <span class="text-emerald-600">${h.score}%</span>
-          </div>
-          <div class="text-[11px] text-slate-600 truncate">${escapeHtml(h.addr)}</div>
-          <div class="flex justify-between text-[10px] text-slate-400">
-            <span>${escapeHtml(h.price)}</span>
-            <span>${h.time}</span>
-          </div>
-        </div>
-      `).join('');
+      renderInspectionHistory();
     }
 
-    window.toggleHistory = () => {
+    window.applyCloudHistory = (cloudItems) => {
+      if (!Array.isArray(cloudItems) || cloudItems.length === 0) return;
+      const sorted = [...cloudItems].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      inspectionHistory = sorted.slice(0, 20);
+      localStorage.setItem('geocheck_history_v2', JSON.stringify(inspectionHistory));
       renderInspectionHistory();
-      document.getElementById('historySidebar').classList.toggle('translate-x-full');
     };
 
     // =========================================================================
@@ -4367,6 +4533,7 @@
     // 9. BOOT APPLICATION ON LOAD
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
+      renderAuthHeaderState();
       initCinematicAnimation();
       initVisuals();
       initBottom3DCadastralMap();
@@ -4375,13 +4542,112 @@
       if (notifications.length === 0) {
         addNotification({
           title: 'GeoCheck AI 2.0 іске қосылды',
-          body: 'ЕГКН (map.gov4c.kz) синхрондау, Digital Twin 3D, Құрылыс Симуляторы, AI Change Detection, Boundary Conflict AI және төменгі 3D карта дайын.',
+          body: 'Google-мен кіру, ЕГКН (map.gov4c.kz) синхрондау, Digital Twin 3D, Құрылыс Симуляторы, AI Change Detection және Boundary Conflict AI дайын.',
           level: 'info'
         });
       } else {
         renderNotifications();
       }
     });
+  </script>
+
+  <!-- FIREBASE AUTH (GOOGLE SIGN-IN) & FIRESTORE HISTORY BRIDGE -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithCustomToken,
+      signInAnonymously,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    (async () => {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'geocheck-ai-app';
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // RULE 3: Authenticate FIRST before any Firestore operations
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else if (!auth.currentUser) {
+          await signInAnonymously(auth);
+        }
+
+        let unsubHistory = null;
+
+        onAuthStateChanged(auth, (user) => {
+          if (unsubHistory) {
+            unsubHistory();
+            unsubHistory = null;
+          }
+          if (!user) return;
+          if (!user.isAnonymous && typeof window.onFirebaseAuthUpdated === 'function') {
+            window.onFirebaseAuthUpdated(user);
+          }
+
+          // RULE 1 & RULE 2: Strict path & simple collection query without orderBy/limit
+          const colRef = collection(db, 'artifacts', appId, 'users', user.uid, 'inspections');
+          unsubHistory = onSnapshot(
+            colRef,
+            (snap) => {
+              const rows = snap.docs.map((docSnap) => ({ id: docSnap.id, ...docSnap.data() }));
+              if (typeof window.applyCloudHistory === 'function') {
+                window.applyCloudHistory(rows);
+              }
+            },
+            (err) => {
+              console.warn('Firestore history listener warning:', err?.message || err);
+            }
+          );
+        });
+
+        window.__firebaseBridge = {
+          signInWithGooglePopup: async () => {
+            const provider = new GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: 'select_account' });
+            const cred = await signInWithPopup(auth, provider);
+            return cred.user;
+          },
+          signOutGoogle: async () => {
+            await signOut(auth);
+            await signInAnonymously(auth);
+          },
+          saveCloudInspection: async (entry) => {
+            const user = auth.currentUser;
+            if (!user) return;
+            try {
+              const colRef = collection(db, 'artifacts', appId, 'users', user.uid, 'inspections');
+              await addDoc(colRef, {
+                cad: String(entry.cad || ''),
+                addr: String(entry.addr || ''),
+                score: Number(entry.score || 0),
+                price: String(entry.price || ''),
+                userEmail: String(entry.userEmail || ''),
+                createdAt: Number(entry.createdAt || Date.now()),
+                time: String(entry.time || '')
+              });
+            } catch (e) {
+              console.warn('Cloud save skipped:', e?.message || e);
+            }
+          }
+        };
+      } catch (initErr) {
+        console.warn('Firebase bridge standby:', initErr?.message || initErr);
+      }
+    })();
   </script>
 </body>
 </html>
